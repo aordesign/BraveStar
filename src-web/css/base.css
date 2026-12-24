@@ -1,0 +1,53 @@
+:root {
+  --ink: #2b2560;
+  --muted: #5f5896;
+  --purple: #6d4df2;
+  --green: #12a35f;
+  --amber: #ffb300;
+  --line: #e3dbff;
+  --shadow: 0 5px 0 rgba(60, 40, 140, 0.18);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  font-family:
+    "Baloo 2", "Trebuchet MS", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Kannada", system-ui, sans-serif;
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  line-height: 1.3;
+  background: radial-gradient(circle at 20% 20%, #7f6bf0, #3b2a9c);
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  touch-action: manipulation;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 4px solid var(--amber);
+  outline-offset: 2px;
+}
+.emo {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  line-height: 1.1;
+  display: inline-block;
+}
+#app {
+  position: fixed;
+  inset: 0;
+  --u: 4px;
+}

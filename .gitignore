@@ -1,0 +1,26 @@
+# made by Android Studio and Gradle
+.gradle/
+build/
+.idea/
+*.iml
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+app/release/
+app/debug/
+
+# finished apps belong on the Releases page, not among the source files
+*.apk
+*.aab
+
+# NEVER publish the signing key or its password
+*.jks
+*.keystore
+*.p12
+keystore.properties
+
+# leftovers
+.DS_Store
+__pycache__/
+/Brave Star.html

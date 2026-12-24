@@ -1,0 +1,487 @@
+/* ---------- character rig: expressions (data-m) and poses (data-p) ---------- */
+.pp,
+.st {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.ch {
+  --t: 0.28s;
+}
+.ch .arm,
+.ch .fore,
+.ch .leg,
+.ch .head,
+.ch .tor,
+.ch .bod {
+  transition: transform var(--t) cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.ch .m,
+.ch .ey,
+.ch .tear,
+.ch .sweat,
+.ch .thumb {
+  display: none;
+}
+.ch .ey.open {
+  display: block;
+}
+.ch .m-smile {
+  display: block;
+}
+.ch .arm.L {
+  transform: rotate(9deg);
+}
+.ch .arm.R {
+  transform: rotate(-9deg);
+}
+.ch .arm.L .fore {
+  transform: rotate(-8deg);
+}
+.ch .arm.R .fore {
+  transform: rotate(8deg);
+}
+.ch .blink {
+  animation: blink 4.2s infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+.ch .tor {
+  animation: breath 2.6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes breath {
+  50% {
+    transform: translateY(-2px) scaleY(1.012);
+  }
+}
+.ch .sway,
+.ch .tails {
+  animation: sway 2.4s ease-in-out infinite;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+/* moods */
+.ch[data-m="big"] .m-smile,
+.ch[data-m="joy"] .m-smile,
+.ch[data-m="wow"] .m-smile,
+.ch[data-m="sad"] .m-smile,
+.ch[data-m="shy"] .m-smile,
+.ch[data-m="sleep"] .m-smile,
+.ch[data-m="love"] .m-smile,
+.ch[data-m="angry"] .m-smile,
+.ch[data-m="think"] .m-smile {
+  display: none;
+}
+.ch[data-m="big"] .m-big,
+.ch[data-m="joy"] .m-big,
+.ch[data-m="love"] .m-big,
+.ch[data-m="wow"] .m-o,
+.ch[data-m="sleep"] .m-o,
+.ch[data-m="sad"] .m-sad,
+.ch[data-m="angry"] .m-sad,
+.ch[data-m="shy"] .m-flat,
+.ch[data-m="think"] .m-flat {
+  display: block;
+}
+.ch[data-m="sleep"] .m-o {
+  transform: scale(0.6);
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.ch[data-m="joy"] .ey.open,
+.ch[data-m="sleep"] .ey.open,
+.st[data-x],
+.ch.star[data-m="love"] .ey.open,
+.ch.star[data-m="wink"] .ey.open,
+.ch.star[data-m="wow"] .ey.open {
+  display: none;
+}
+.ch[data-m="joy"] .ey.joy,
+.ch[data-m="sleep"] .ey.shut,
+.ch.star[data-m="love"] .ey.love,
+.ch.star[data-m="wink"] .ey.wink,
+.ch.star[data-m="wow"] .ey.wide {
+  display: block;
+}
+.ch .bl,
+.ch .bR {
+  transition: transform 0.25s;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.ch[data-m="sad"] .bl,
+.ch[data-m="shy"] .bl {
+  transform: rotate(-20deg);
+}
+.ch[data-m="sad"] .bR,
+.ch[data-m="shy"] .bR {
+  transform: rotate(20deg);
+}
+.ch[data-m="angry"] .bl {
+  transform: rotate(22deg) translateY(4px);
+}
+.ch[data-m="angry"] .bR {
+  transform: rotate(-22deg) translateY(4px);
+}
+.ch[data-m="wow"] .br,
+.ch[data-m="big"] .br {
+  transform: translateY(-6px);
+}
+.ch[data-m="think"] .bl {
+  transform: translateY(-6px) rotate(-10deg);
+}
+.ch[data-m="sad"] .tear {
+  display: block;
+  animation: tear 1.6s ease-in infinite;
+}
+@keyframes tear {
+  0% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+.ch.star[data-m="shy"] .sweat {
+  display: block;
+}
+.ch.talk .m {
+  display: none;
+}
+.ch.talk .m-talk {
+  display: block;
+}
+.ch.talk .tk {
+  animation: tk 0.26s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+@keyframes tk {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1.1);
+  }
+}
+.ch.talk .hd {
+  animation: nod 0.5s ease-in-out infinite alternate;
+  transform-origin: 100px 130px;
+}
+@keyframes nod {
+  to {
+    transform: rotate(2.5deg) translateY(1.5px);
+  }
+}
+/* poses */
+.ch[data-p="wave"] .arm.R {
+  transform: rotate(-118deg) scaleY(1.2);
+}
+.ch[data-p="wave"] .arm.R .fore {
+  animation: wv 0.34s ease-in-out infinite alternate;
+}
+@keyframes wv {
+  from {
+    transform: rotate(-62deg);
+  }
+  to {
+    transform: rotate(-8deg);
+  }
+}
+.ch[data-p="up"] .arm.R {
+  transform: rotate(-150deg) scaleY(1.5);
+}
+.ch[data-p="up"] .arm.R .fore {
+  transform: rotate(0);
+}
+.ch[data-p="up"] .bod {
+  transform: translateY(-3px);
+}
+.ch[data-p="cheer"] .arm.L {
+  transform: rotate(132deg) scaleY(1.35);
+}
+.ch[data-p="cheer"] .arm.R {
+  transform: rotate(-132deg) scaleY(1.35);
+}
+.ch[data-p="cheer"] .bod {
+  animation: hop 0.46s cubic-bezier(0.3, 0.6, 0.5, 1) infinite alternate;
+}
+@keyframes hop {
+  from {
+    transform: translateY(0) scaleY(0.95);
+  }
+  to {
+    transform: translateY(-26px) scaleY(1.03);
+  }
+}
+.ch[data-p="jump"] .bod {
+  animation: jump 0.62s cubic-bezier(0.3, 0.6, 0.5, 1) infinite;
+}
+@keyframes jump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.05, 0.92);
+  }
+  50% {
+    transform: translateY(-46px) scale(0.97, 1.05);
+  }
+}
+.ch[data-p="jump"] .arm.L {
+  transform: rotate(100deg);
+}
+.ch[data-p="jump"] .arm.R {
+  transform: rotate(-100deg);
+}
+.ch[data-p="clap"] .arm.L {
+  transform: rotate(-34deg);
+}
+.ch[data-p="clap"] .arm.R {
+  transform: rotate(34deg);
+}
+.ch[data-p="clap"] .arm.L .fore {
+  animation: cl 0.22s infinite alternate;
+}
+.ch[data-p="clap"] .arm.R .fore {
+  animation: cr 0.22s infinite alternate;
+}
+@keyframes cl {
+  from {
+    transform: rotate(-62deg);
+  }
+  to {
+    transform: rotate(-98deg);
+  }
+}
+@keyframes cr {
+  from {
+    transform: rotate(62deg);
+  }
+  to {
+    transform: rotate(98deg);
+  }
+}
+.ch[data-p="spin"] .bod {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  0% {
+    transform: scaleX(1);
+  }
+  25% {
+    transform: scaleX(0.1);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+  75% {
+    transform: scaleX(-0.1);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+.ch[data-p="spin"] .arm.L {
+  transform: rotate(80deg);
+}
+.ch[data-p="spin"] .arm.R {
+  transform: rotate(-80deg);
+}
+.ch[data-p="dance"] .bod {
+  animation: dn 0.5s ease-in-out infinite alternate;
+}
+@keyframes dn {
+  from {
+    transform: rotate(-7deg) translateY(0);
+  }
+  to {
+    transform: rotate(7deg) translateY(-8px);
+  }
+}
+.ch[data-p="dance"] .arm.L {
+  animation: dl 0.5s ease-in-out infinite alternate;
+}
+.ch[data-p="dance"] .arm.R {
+  animation: dr 0.5s ease-in-out infinite alternate;
+}
+@keyframes dl {
+  from {
+    transform: rotate(150deg);
+  }
+  to {
+    transform: rotate(50deg);
+  }
+}
+@keyframes dr {
+  from {
+    transform: rotate(-50deg);
+  }
+  to {
+    transform: rotate(-150deg);
+  }
+}
+.ch[data-p="walk"] .leg.L {
+  animation: lg 0.3s ease-in-out infinite alternate;
+}
+.ch[data-p="walk"] .leg.R {
+  animation: lg 0.3s ease-in-out infinite alternate-reverse;
+}
+@keyframes lg {
+  from {
+    transform: rotate(24deg);
+  }
+  to {
+    transform: rotate(-24deg);
+  }
+}
+.ch[data-p="walk"] .arm.L {
+  animation: lg 0.3s ease-in-out infinite alternate-reverse;
+}
+.ch[data-p="walk"] .arm.R {
+  animation: lg 0.3s ease-in-out infinite alternate;
+}
+.ch[data-p="walk"] .bod {
+  animation: bb 0.3s ease-in-out infinite alternate;
+}
+@keyframes bb {
+  to {
+    transform: translateY(-6px);
+  }
+}
+.ch[data-p="nose"] .arm.R {
+  transform: rotate(-34deg);
+}
+.ch[data-p="nose"] .arm.R .fore {
+  transform: rotate(166deg);
+}
+.ch.star[data-p="nose"] .arm.R {
+  transform: rotate(-20deg);
+}
+.ch.star[data-p="nose"] .arm.R .fore {
+  transform: rotate(140deg);
+}
+.ch[data-p="think"] .arm.R {
+  transform: rotate(-24deg);
+}
+.ch[data-p="think"] .arm.R .fore {
+  transform: rotate(146deg);
+}
+.ch[data-p="think"] .head {
+  transform: rotate(-7deg);
+}
+.ch[data-p="listen"] .arm.R {
+  transform: rotate(-112deg);
+}
+.ch[data-p="listen"] .arm.R .fore {
+  transform: rotate(-58deg);
+}
+.ch[data-p="listen"] .tor {
+  transform: rotate(-7deg);
+  animation: none;
+}
+.ch[data-p="thumb"] .arm.R {
+  transform: rotate(-62deg);
+}
+.ch[data-p="thumb"] .arm.R .fore {
+  transform: rotate(-100deg);
+}
+.ch[data-p="thumb"] .thumb {
+  display: block;
+}
+.ch[data-p="five"] .arm.R {
+  transform: rotate(-118deg) scaleY(1.25);
+}
+.ch[data-p="five"] .arm.R .fore {
+  transform: rotate(-30deg);
+}
+.ch[data-p="arms"] .arm.L {
+  transform: rotate(92deg);
+}
+.ch[data-p="arms"] .arm.R {
+  transform: rotate(-92deg);
+}
+.ch[data-p="arms"] .arm .fore {
+  transform: none;
+}
+.ch[data-p="hold"] .arm.L {
+  transform: rotate(-16deg);
+}
+.ch[data-p="hold"] .arm.R {
+  transform: rotate(16deg);
+}
+.ch[data-p="hold"] .arm.L .fore {
+  transform: rotate(-84deg);
+}
+.ch[data-p="hold"] .arm.R .fore {
+  transform: rotate(84deg);
+}
+.ch[data-p="slump"] .tor {
+  transform: translateY(5px) rotate(4deg);
+  animation: none;
+}
+.ch[data-p="slump"] .head {
+  transform: rotate(9deg) translateY(5px);
+}
+.ch[data-p="nap"] .head {
+  transform: rotate(14deg) translateY(4px);
+}
+.ch[data-p="nap"] .tor {
+  animation-duration: 3.8s;
+}
+.ch[data-p="shake"] .bod {
+  animation: sk 0.1s linear infinite alternate;
+}
+@keyframes sk {
+  from {
+    transform: translateX(-3px);
+  }
+  to {
+    transform: translateX(3px);
+  }
+}
+.ch.whl .bod {
+  animation-name: none;
+}
+.ch.whl[data-p="jump"] .tor,
+.ch.whl[data-p="cheer"] .tor {
+  animation: bb 0.3s infinite alternate;
+}
+.ch[data-p="handR"] .arm.R {
+  transform: rotate(-66deg);
+}
+.ch[data-p="handR"] .arm.R .fore {
+  transform: none;
+}
+.ch[data-p="handL"] .arm.L {
+  transform: rotate(62deg);
+}
+.ch[data-p="handL"] .arm.L .fore {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch .sway,
+  .ch .tails {
+    animation: none;
+  }
+}

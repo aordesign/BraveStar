@@ -1,0 +1,215 @@
+/* classic games */
+.bub1 {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(var(--u) * 17);
+  height: calc(var(--u) * 17);
+  border-radius: 50%;
+  z-index: 320;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: calc(var(--u) * 8);
+  color: #23306b;
+  background:
+    radial-gradient(circle at 32% 28%, #fff 0 9%, transparent 22%),
+    radial-gradient(circle, hsla(var(--h), 95%, 86%, 0.75) 40%, hsla(var(--h), 90%, 66%, 0.9));
+  border: calc(var(--u) * 0.5) solid #ffffffcc;
+  touch-action: none;
+}
+.bub1.pp1x {
+  opacity: 0;
+  scale: 1.6;
+  transition:
+    scale 0.2s,
+    opacity 0.2s;
+}
+.wob {
+  animation: wob 0.4s;
+}
+@keyframes wob {
+  25% {
+    rotate: -9deg;
+  }
+  75% {
+    rotate: 9deg;
+  }
+}
+.mem {
+  position: absolute;
+  left: calc(var(--u) * 5);
+  right: calc(var(--u) * 5);
+  bottom: calc(var(--u) * 36);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: calc(var(--u) * 2.2);
+  z-index: 300;
+}
+.mem.m5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+.mc {
+  aspect-ratio: 0.96;
+  position: relative;
+  border-radius: calc(var(--u) * 3.5);
+  perspective: 500px;
+}
+.mc span.bk,
+.mc span.fr {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+  transition: transform 0.3s;
+  box-shadow: 0 calc(var(--u) * 0.9) 0 #0002;
+}
+.mc .bk {
+  background: repeating-linear-gradient(45deg, #7f5cf5 0 9px, #6d4df2 9px 18px);
+  font-size: calc(var(--u) * 8);
+}
+.mc .fr {
+  background: #fff;
+  font-size: calc(var(--u) * 13);
+  transform: rotateY(180deg);
+  overflow: hidden;
+}
+.mc .hd2 {
+  width: 88%;
+}
+.mc.up .bk {
+  transform: rotateY(180deg);
+}
+.mc.up .fr {
+  transform: none;
+}
+.mc.ok .fr {
+  background: #d9f7e5;
+}
+.jig {
+  position: absolute;
+  inset: 0;
+  z-index: 300;
+}
+.jb {
+  position: absolute;
+  border-radius: calc(var(--u) * 2);
+  box-shadow: 0 0 0 calc(var(--u) * 1.2) #fff;
+}
+.jb.fin {
+  animation: tic 0.5s;
+}
+.jp {
+  position: absolute;
+  touch-action: none;
+  cursor: grab;
+  filter: drop-shadow(0 3px 3px #0005);
+}
+.jp.lift {
+  filter: drop-shadow(0 9px 8px #0006);
+  scale: 1.06;
+}
+.jp.ok {
+  filter: none;
+  pointer-events: none;
+  transition:
+    left 0.15s,
+    bottom 0.15s;
+}
+.ttt {
+  position: absolute;
+  left: calc(var(--u) * 14);
+  width: calc(var(--u) * 72);
+  bottom: calc(var(--u) * 48);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  gap: calc(var(--u) * 2);
+  z-index: 300;
+  background: #ffffffb0;
+  padding: calc(var(--u) * 2.5);
+  border-radius: calc(var(--u) * 6);
+}
+.ttt button {
+  background: #fff;
+  border-radius: calc(var(--u) * 4);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.6) #e3dbff;
+}
+.ttt .w {
+  background: #ffe27a;
+  animation: pb 0.4s infinite alternate;
+}
+.ttt .hd2 {
+  width: 84%;
+  animation: pop 0.3s;
+}
+.snb {
+  position: absolute;
+  z-index: 300;
+  border-radius: calc(var(--u) * 3);
+  box-shadow:
+    0 0 0 calc(var(--u) * 1.2) #fff,
+    0 calc(var(--u) * 2.5) 0 #0002;
+}
+.snb > svg {
+  display: block;
+  width: 100%;
+  border-radius: calc(var(--u) * 2);
+}
+.snb .tkn {
+  position: absolute;
+  border: calc(var(--u) * 0.6) solid #fff;
+  box-shadow: 0 2px 4px #0006;
+  z-index: 3;
+}
+.die {
+  position: absolute;
+  left: 50%;
+  margin-left: calc(var(--u) * -9);
+  bottom: calc(var(--u) * 9);
+  width: calc(var(--u) * 18);
+  height: calc(var(--u) * 18);
+  z-index: 640;
+  background: #fff;
+  border-radius: calc(var(--u) * 4.5);
+  box-shadow: 0 calc(var(--u) * 1.5) 0 #d4c9f5;
+  opacity: 0.75;
+}
+.die.me {
+  opacity: 1;
+  animation: pb 0.6s infinite alternate;
+  outline: calc(var(--u) * 1) solid var(--amber);
+}
+.opts button {
+  min-width: 0;
+}
+.opts.four {
+  left: calc(var(--u) * 2);
+  right: calc(var(--u) * 2);
+}
+.opts.four .oe {
+  font-size: calc(var(--u) * 14);
+}
+.opts.four .shp,
+.opts.four .blob,
+.opts.four .coin {
+  width: calc(var(--u) * 15);
+}
+.opts.four .blob,
+.opts.four .coin {
+  height: calc(var(--u) * 15);
+}
+.opts.four .nm {
+  font-size: calc(var(--u) * 9.5);
+}
+.opts .pile {
+  font-size: calc(var(--u) * 5.6);
+}
+.card > div > label.f {
+  margin-top: 13px;
+}

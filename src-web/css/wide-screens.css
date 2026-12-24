@@ -1,0 +1,44 @@
+/* Laptops and tablets on their side. The game keeps its phone shape in the middle, like a stage; the space at the
+   sides is a quiet starry sky, and page titles line up with the page below them. */
+@media (min-width: 640px) {
+  .bar {
+    width: 100%;
+    max-width: 588px;
+    margin: 0 auto;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+@media (min-aspect-ratio: 3/4) {
+  body {
+    background:
+      radial-gradient(circle, #ffffffcc 1.5px, transparent 2.5px) 20px 30px / 190px 170px,
+      radial-gradient(circle, #ffe27acc 2px, transparent 3px) 110px 120px / 260px 230px,
+      radial-gradient(circle at 50% 40%, #7f6bf0, #2f2183);
+  }
+  .world {
+    box-shadow:
+      0 0 0 6px #ffffff40,
+      0 0 70px #0007;
+  }
+  .who {
+    margin-top: 8vh;
+  }
+}
+/* with a mouse, show what can be pressed or dragged */
+@media (hover: hover) {
+  .hit,
+  .talkb,
+  .opts button {
+    cursor: pointer;
+  }
+  .pan:active,
+  .jp:active {
+    cursor: grabbing;
+  }
+  .opts button:hover,
+  .cgrid button:hover,
+  .tri button:hover {
+    filter: brightness(1.05);
+  }
+}
